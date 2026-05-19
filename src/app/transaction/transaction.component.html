@@ -1,0 +1,38 @@
+<div class="transaction_content">
+
+    <h2>{{titre}}</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>LIBELLE</th>
+                <th>MONTANT</th>
+                <th>MOTIF</th>
+                <th>TYPE</th>
+                <th>CATEGORIE</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (transaction of transactions(); track transaction.id) {
+            <tr>
+                <td>{{ transaction.id }}</td>
+                <td>{{ transaction.libelle }}</td>
+                @if (color) {
+                    <td class="color">{{ transaction.montant }}</td>
+                } @else {
+                    <td class="contraires">{{ transaction.montant }}</td>
+                }
+                
+                <td>{{ transaction.motif }}</td>
+                <td>{{ transaction.type }}</td>
+                <td>{{ transaction.categorie }}</td>
+            </tr>
+            }
+        </tbody>
+    </table>
+
+    <button class="btn" (click)="afficheAlert()">Voir detail</button>
+
+    <p class="alert">{{alert}}</p>
+</div>
